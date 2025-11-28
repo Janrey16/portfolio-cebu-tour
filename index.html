@@ -11,6 +11,12 @@
     <header>
         <a href="#" class="logo">John Rey Alabat</a>
 
+        <div class="menu-btn">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
         <nav>
             <a href="#"class="active">Home</a>
             <a href="#">About Me</a>
@@ -19,12 +25,12 @@
             <a href="#">Contact</a>
         </nav>
     </header>
-    <section class="home">
+    <section class="home" id=home>
         <div class="home-img">
-            <img src="main.jpg">
+            <img src="main.jpg" alt="Profile Picture">
         </div>
         <div class="home-content">
-            <h1>Hi It's <span>John Rey</span></h1>
+            <h1>Hi It's Me <span>John Rey</span></h1>
             <h3 class="typing-text">I'm A BSIT Student</h3>
             <p>This is a cebu tour recap you can see the journey of our tour.</p>
             <div class="social-icons">
@@ -36,5 +42,49 @@
             <a href="#" class="btn">Cebu Tour</a>
         </div>
     </section>
+
+    <section class="reveal" id="about">
+        <h2> About Me</h2>
+        <p>Your Background, Interest, and goals here.</p>
+    </section>
+
+    <section class="reveal" id="skills">
+        <h2> Skills</h2>
+        <p>List your technical and soft skills here.</p>
+    </section>
+
+    <section class="reveal" id="Experience">
+        <h2> Experience</h2>
+        <p> Details about your project, Intership, or academic experience</p>
+    </section>
+
+    <section class="reveal tour-recap-section" id="tour">
+        <h2> 4-Days Cebu and Bohol Recap</h2>
+        <div class="tour-gallery">
+            <div class="day-card">
+                <h3>Day 1: Orientation & Tech</h3>
+                <img src="img day1.jpg" alt="Group photo on Day 1" class="reveal">
+            </div>
+            <div class="day-card">
+                <h3>Day 2: Hands-on Workshop</h3>
+                <img src="img day2.jpg" alt="Group photo in a Computer lab on Day 2" class="reveal">
+            </div>
+            <div class="day-card">
+                <h3>Day 3: CodeChum Session</h3>
+                <img src="imgccday3.jpg" alt="Lecture session on Day 3" class="reveal">
+            </div>
+            <div class="day-card">
+                <h3>Day 4: Bohol Tagbilaran 911 Visit</h3>
+                <img src="imgbohol911day4.jpeg" alt="Tagbilaran 911 logo on Day 4" class="reveal">
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal" id="Contact">
+        <h2> Contact</h2>
+        <p>Get in Touch</p>
+        <button id="content-btn" class="btn">Click Me!</button>
+    </section>
+    <script src="script.js"></script>
 </body>
 </html>

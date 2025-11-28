@@ -18,7 +18,7 @@ body{
     width: 100%;
     height: 100vh;
     overflow-x: hidden;
-    background-color: #0A0A0A; /* Dark elegant theme */
+    background-color: #0A0A0A; 
     color: #FFF;
 }
 
@@ -37,7 +37,7 @@ header{
     z-index: 100;
 }
 
-/* Cebu Historical Accent (Rich Deep Brick Red) */
+
 .logo{
     font-size: 3rem;
     color: #8B0000;
@@ -49,7 +49,7 @@ header{
     transform: scale(1.1);
 }
 
-/* Navigation */
+
 nav a{
     font-size: 1.8rem;
     color: white;
@@ -61,7 +61,7 @@ nav a{
 
 nav a:hover,
 nav a.active{
-    color: #B5651D; /* Chocolate Hills Brown */
+    color: #B5651D; 
     border-bottom: 3px solid #B5651D;
 }
 
@@ -102,13 +102,18 @@ section{
     padding: 5rem 9% 5rem;
 }
 
-/* HOME SECTION */
+
 .home{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8rem;
-    background-color: #0A0A0A;
+    background-image: url("img\ background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
 }
 
 .home .home-content h1{
@@ -118,7 +123,7 @@ section{
 }
 
 span{
-    color: #D4A373; /* Tarsier Beige */
+    color: #D4A373; 
 }
 
 .home-content h3{
@@ -127,7 +132,7 @@ span{
     font-weight: 700;
 }
 
-/* Rounded Profile Image */
+
 .home-img{
     border-radius: 50%;
 }
@@ -136,7 +141,7 @@ span{
     position: relative;
     width: 32vw;
     border-radius: 50%;
-    box-shadow: 0 0 25px #C49E54; /* Gold glow for Cebu heritage */
+    box-shadow: 0 0 25px #C49E54; 
     cursor: pointer;
     transition: 0.2s linear;
 }
@@ -145,7 +150,7 @@ span{
     transform: scale(1.03);
 }
 
-/* SOCIAL ICONS */
+
 .social-icons a{
     display: inline-flex;
     justify-content: center;
@@ -168,7 +173,7 @@ span{
     box-shadow: 0 0 25px #B5651D;
 }
 
-/* BUTTON */
+
 .btn{
     display: inline-block;
     padding: 1rem 2.8rem;
@@ -190,7 +195,7 @@ span{
     box-shadow: 0 0 25px #C49E54;
 }
 
-/* TYPING ANIMATION */
+
 .typing-text{
     font-size: 34px;
     font-weight: 600;
@@ -242,7 +247,7 @@ span{
     }
 }
 
-/* MEDIA QUERIES */
+
 @media (max-width: 1000px){
     .home{
         gap: 4rem;
