@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gallery - John Rey Alabat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation will be loaded by nav.js -->
+  <div id="nav-placeholder"></div>
+  <main>
+    <section class="section-dark" id="gallery">
+      <div class="container reveal">
+        <div class="gallery-header">
+          <h2>Photo Gallery</h2>
+        </div>
+
+        <div id="galleryContainer" class="gallery-container">
+        </div>
+
+        <div id="photo-modal" class="modal">
+          <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <h3 id="modal-title">Add Photo</h3>
+            <form id="photo-form">
+              <label>Photo (JPEG/PNG)</label>
+              <input type="file" id="photo-file" accept="image/*" required />
+              <label>Title</label>
+              <input type="text" id="photo-title" placeholder="Photo title" required />
+              <label>Description</label>
+              <textarea id="photo-desc" placeholder="Short description"></textarea>
+              <div class="form-actions">
+                <button type="submit" class="btn">Save</button>
+                <button type="button" class="btn" id="modal-cancel">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="view-modal" class="modal view-modal">
+          <div class="modal-content view-content">
+            <button class="modal-close" id="view-close">×</button>
+            <img id="view-image" src="" alt="" />
+            <h3 id="view-title"></h3>
+            <p id="view-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 John Rey Alabat</p>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
