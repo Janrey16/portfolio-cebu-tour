@@ -294,6 +294,8 @@ document.querySelector("#contact-btn")?.addEventListener("click", showMessage);
 const GALLERY_KEY = 'portfolio_photos_v1';
 let photos = [];
 let editId = null;
+let currentPage = 1;
+const PAGE_SIZE = 9;
 
 const photoModal = document.getElementById('photo-modal');
 const modalClose = document.getElementById('modal-close');
@@ -309,6 +311,7 @@ const viewClose = document.getElementById('view-close');
 const viewImage = document.getElementById('view-image');
 const viewTitle = document.getElementById('view-title');
 const viewDesc = document.getElementById('view-desc');
+const galleryPagination = document.getElementById('galleryPagination');
 
 function loadPhotos(){
     try{
@@ -382,12 +385,21 @@ function savePhotos(){
 function renderGallery(){
     if(!galleryContainer) return;
     galleryContainer.innerHTML = '';
-    if(photos.length === 0){
+
+    const ordered = photos.slice().reverse();
+    const totalPages = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));
+    if(currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = ordered.slice(start, start + PAGE_SIZE);
+
+    if(pageItems.length === 0){
         galleryContainer.innerHTML = '<p style="color:#cfcfcf; text-align: center; padding: 2rem;">Loading photos...</p>';
+        renderPagination(totalPages);
         return;
     }
 
-    photos.slice().reverse().forEach(p => {
+    pageItems.forEach(p => {
         const card = document.createElement('div');
         card.className = 'photo-card';
         card.innerHTML = `
@@ -412,6 +424,46 @@ function renderGallery(){
         img.addEventListener('click', () => openViewModal(p.id));
         galleryContainer.appendChild(card);
     });
+
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages){
+    if(!galleryPagination) return;
+    if(totalPages <= 1){
+        galleryPagination.innerHTML = '';
+        galleryPagination.style.display = 'none';
+        return;
+    }
+
+    galleryPagination.style.display = 'flex';
+    galleryPagination.innerHTML = '';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.textContent = 'Prev';
+    prevBtn.className = 'page-btn';
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener('click', () => {
+        currentPage = Math.max(1, currentPage - 1);
+        renderGallery();
+    });
+
+    const indicator = document.createElement('span');
+    indicator.className = 'page-indicator';
+    indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.className = 'page-btn';
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener('click', () => {
+        currentPage = Math.min(totalPages, currentPage + 1);
+        renderGallery();
+    });
+
+    galleryPagination.appendChild(prevBtn);
+    galleryPagination.appendChild(indicator);
+    galleryPagination.appendChild(nextBtn);
 }
 
 function escapeHtml(str){
@@ -493,6 +545,7 @@ photoForm?.addEventListener('submit', (e) => {
         const obj = { id: Date.now(), data: reader.result, title, desc };
         photos.push(obj);
         savePhotos();
+        currentPage = 1;
         renderGallery();
         closeModal();
     };
@@ -605,6 +658,7 @@ function initGallery() {
     }
     
     // Render the gallery
+    currentPage = 1;
     renderGallery();
     console.log('Gallery rendered with', photos.length, 'photos');
     
